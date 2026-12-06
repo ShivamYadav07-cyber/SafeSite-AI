@@ -1,0 +1,620 @@
+
+/* =========================================
+   ACTIVITY LOG PAGE
+========================================= */
+
+.activity-log-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 30px 32px;
+  background: #f4f7fc;
+  color: #111827;
+}
+
+/* =========================================
+   PAGE HEADER
+========================================= */
+
+.activity-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.page-subtitle {
+  display: block;
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  margin-bottom: 8px;
+}
+
+.activity-header h1 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #172554;
+  margin-bottom: 7px;
+}
+
+.activity-header p {
+  color: #64748b;
+  font-size: 15px;
+}
+
+.activity-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* =========================================
+   EXPORT BUTTON
+========================================= */
+
+.export-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background: #16a34a;
+  color: #ffffff;
+  border: none;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+  white-space: nowrap;
+}
+
+.export-btn:hover {
+  background: #15803d;
+  transform: translateY(-2px);
+}
+
+.export-btn:active {
+  transform: scale(0.97);
+}
+
+.export-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* =========================================
+   REFRESH BUTTON
+========================================= */
+
+.refresh-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 20px;
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+  white-space: nowrap;
+}
+
+.refresh-btn:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+.refresh-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.spin {
+  animation: activitySpin 1s linear infinite;
+}
+
+@keyframes activitySpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   STATISTICS CARDS
+========================================= */
+
+.activity-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 25px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  transition: 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+}
+
+.stat-icon {
+  width: 54px;
+  height: 54px;
+  min-width: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eaf1ff;
+  color: #2563eb;
+  border-radius: 13px;
+}
+
+.stat-card p {
+  color: #64748b;
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.stat-card h2 {
+  color: #111827;
+  font-size: 27px;
+  font-weight: 700;
+}
+
+/* =========================================
+   SEARCH AND FILTERS
+========================================= */
+
+.activity-filters {
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) 215px 215px;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  min-height: 52px;
+  background: #ffffff;
+  border: 1px solid #dbe3ef;
+  border-radius: 9px;
+  color: #64748b;
+  transition: 0.2s ease;
+}
+
+.search-box:focus-within {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.search-box input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #1e293b;
+  font-size: 15px;
+}
+
+.search-box input::placeholder {
+  color: #94a3b8;
+}
+
+.activity-filters select {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 14px;
+  background: #ffffff;
+  border: 1px solid #dbe3ef;
+  border-radius: 9px;
+  color: #1e293b;
+  font-size: 14px;
+  cursor: pointer;
+  outline: none;
+}
+
+.activity-filters select:focus {
+  border-color: #2563eb;
+}
+
+/* =========================================
+   ACTIVITY TABLE CARD
+========================================= */
+
+.activity-table-card {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.table-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 21px 22px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.table-heading h3 {
+  color: #111827;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.table-heading span {
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* =========================================
+   TABLE
+========================================= */
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.activity-table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.activity-table thead {
+  background: #f8fafc;
+}
+
+.activity-table th {
+  padding: 17px 16px;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.activity-table td {
+  padding: 16px;
+  color: #334155;
+  font-size: 14px;
+  border-bottom: 1px solid #edf0f5;
+  vertical-align: middle;
+}
+
+.activity-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.activity-table tbody tr:hover {
+  background: #f8faff;
+}
+
+.activity-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* =========================================
+   USER INFORMATION
+========================================= */
+
+.activity-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 170px;
+}
+
+.activity-user-icon {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eff6ff;
+  color: #2563eb;
+  border-radius: 50%;
+}
+
+.activity-user strong {
+  display: block;
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.activity-user span {
+  display: block;
+  color: #64748b;
+  font-size: 12px;
+  text-transform: capitalize;
+}
+
+/* =========================================
+   ACTION BADGES
+========================================= */
+
+.action-badge,
+.module-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.action-badge.create {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.action-badge.update {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.action-badge.delete {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.action-badge.login {
+  background: #f3e8ff;
+  color: #9333ea;
+}
+
+.action-badge.logout {
+  background: #ffedd5;
+  color: #c2410c;
+}
+
+/* =========================================
+   MODULE BADGES
+========================================= */
+
+.module-badge.auth {
+  background: #f3e8ff;
+  color: #9333ea;
+}
+
+.module-badge.site {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.module-badge.worker {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.module-badge.hazard {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.module-badge.inspection {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.module-badge.user {
+  background: #e0e7ff;
+  color: #4338ca;
+}
+
+.module-badge.system {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+/* =========================================
+   DESCRIPTION AND DATE
+========================================= */
+
+.activity-description {
+  min-width: 250px;
+  max-width: 450px;
+  line-height: 1.5;
+}
+
+.activity-date {
+  min-width: 175px;
+  color: #64748b !important;
+  white-space: nowrap;
+}
+
+/* =========================================
+   LOADING / EMPTY / ERROR
+========================================= */
+
+.table-message {
+  text-align: center;
+  padding: 45px 20px !important;
+  color: #64748b !important;
+  font-size: 15px !important;
+}
+
+.activity-error {
+  padding: 13px 18px;
+  margin: 15px;
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+/* =========================================
+   PAGINATION
+========================================= */
+
+.activity-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 18px 22px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.activity-pagination p {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.pagination-buttons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pagination-buttons span {
+  color: #475569;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.pagination-buttons button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 9px 13px;
+  background: #ffffff;
+  color: #334155;
+  border: 1px solid #dbe3ef;
+  border-radius: 7px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.pagination-buttons button:hover:not(:disabled) {
+  background: #eff6ff;
+  border-color: #2563eb;
+  color: #2563eb;
+}
+
+.pagination-buttons button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1100px) {
+  .activity-log-page {
+    padding: 25px 20px;
+  }
+
+  .activity-filters {
+    grid-template-columns: 1fr 180px 180px;
+  }
+}
+
+@media (max-width: 850px) {
+  .activity-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .activity-header-actions {
+    width: 100%;
+  }
+
+  .activity-filters {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .search-box {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .activity-log-page {
+    padding: 20px 12px;
+  }
+
+  .activity-header h1 {
+    font-size: 26px;
+  }
+
+  .activity-header-actions {
+    flex-wrap: wrap;
+  }
+
+  .activity-header-actions button {
+    flex: 1;
+  }
+
+  .activity-stats {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .stat-card {
+    padding: 18px;
+  }
+
+  .activity-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .search-box {
+    grid-column: auto;
+  }
+
+  .table-heading {
+    padding: 17px;
+  }
+
+  .table-heading h3 {
+    font-size: 16px;
+  }
+
+  .activity-pagination {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 16px;
+  }
+
+  .pagination-buttons {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+}

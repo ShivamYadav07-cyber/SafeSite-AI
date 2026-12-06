@@ -1,0 +1,406 @@
+
+/* =====================================
+   MAIN LAYOUT
+===================================== */
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background: #f8fafc;
+}
+
+/* =====================================
+   SIDEBAR
+===================================== */
+
+.app-sidebar {
+  width: 250px;
+  min-width: 250px;
+  height: 100vh;
+  min-height: 100vh;
+
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 22px 15px;
+
+  background: #0f172a;
+  color: white;
+
+  overflow: hidden;
+}
+
+/* =====================================
+   BRAND
+===================================== */
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 3px 8px 26px;
+
+  border-bottom: 1px solid #263449;
+}
+
+.sidebar-brand-icon {
+  display: grid;
+  place-items: center;
+  color: #60a5fa;
+}
+
+.sidebar-brand-text h2 {
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+
+.sidebar-brand-text span {
+  display: block;
+  margin-top: 4px;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+/* =====================================
+   SIDEBAR LABEL
+===================================== */
+
+.sidebar-label {
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 22px 10px 12px;
+  letter-spacing: 1.2px;
+}
+
+/* =====================================
+   NAVIGATION
+===================================== */
+
+.sidebar-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  flex: 1;
+  min-height: 0;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  padding-right: 3px;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 12px;
+
+  border-radius: 8px;
+
+  color: #cbd5e1;
+  font-size: 13px;
+  font-weight: 500;
+
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.sidebar-link:hover {
+  background: #1e293b;
+  color: #ffffff;
+}
+
+.sidebar-link.active {
+  background: #1e40af;
+  color: #ffffff;
+  box-shadow: inset 3px 0 0 #60a5fa;
+}
+
+.sidebar-link-icon {
+  flex-shrink: 0;
+}
+
+.sidebar-link-text {
+  flex: 1;
+}
+
+/* =====================================
+   NOTIFICATION BADGE
+===================================== */
+
+.notification-count {
+  margin-left: auto;
+  min-width: 21px;
+  height: 21px;
+  padding: 0 6px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 20px;
+  background: #ef4444;
+  color: #ffffff;
+
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* =====================================
+   SIDEBAR BOTTOM
+===================================== */
+
+.sidebar-bottom {
+  flex-shrink: 0;
+  margin-top: auto;
+
+  border-top: 1px solid #334155;
+  padding-top: 17px;
+}
+
+/* =====================================
+   USER PROFILE
+===================================== */
+
+.sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  margin-bottom: 16px;
+  padding: 0 5px;
+}
+
+.user-avatar {
+  width: 39px;
+  height: 39px;
+  min-width: 39px;
+
+  border-radius: 50%;
+
+  background: #2563eb;
+  color: white;
+
+  display: grid;
+  place-items: center;
+
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.user-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.user-details strong {
+  color: #ffffff;
+  font-size: 13px;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-details span {
+  color: #94a3b8;
+  font-size: 11px;
+  text-transform: capitalize;
+}
+
+/* =====================================
+   LOGOUT BUTTON
+===================================== */
+
+.sidebar-logout {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 12px;
+
+  background: #7f1d1d;
+  color: #ffffff;
+
+  border: none;
+  border-radius: 8px;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  transition: background 0.2s ease;
+}
+
+.sidebar-logout:hover {
+  background: #991b1b;
+}
+
+/* =====================================
+   MAIN CONTENT
+===================================== */
+
+.app-main {
+  flex: 1;
+  min-width: 0;
+  min-height: 100vh;
+  padding: 0;
+}
+
+/* =====================================
+   MOBILE MENU BUTTON
+===================================== */
+
+.mobile-menu-button {
+  display: none;
+}
+
+/* =====================================
+   SIDEBAR OVERLAY
+===================================== */
+
+.sidebar-overlay {
+  display: none;
+}
+
+/* =====================================
+   SIDEBAR SCROLLBAR
+===================================== */
+
+.sidebar-navigation::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sidebar-navigation::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-navigation::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 10px;
+}
+
+/* =====================================
+   TABLET & MOBILE
+===================================== */
+
+@media (max-width: 768px) {
+
+  .app-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 260px;
+    min-width: 260px;
+
+    height: 100vh;
+    min-height: 100vh;
+
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+
+    z-index: 110;
+  }
+
+  .app-sidebar.sidebar-open {
+    transform: translateX(0);
+  }
+
+  /* Mobile Menu Button */
+
+  .mobile-menu-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: fixed;
+    top: 12px;
+    left: 12px;
+
+    width: 42px;
+    height: 42px;
+
+    z-index: 130;
+
+    border: none;
+    border-radius: 9px;
+
+    background: #0f172a;
+    color: #ffffff;
+
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.2);
+  }
+
+  .mobile-menu-button:hover {
+    background: #1e293b;
+  }
+
+  /* Overlay */
+
+  .sidebar-overlay {
+    display: block;
+
+    position: fixed;
+    inset: 0;
+
+    z-index: 105;
+
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(2px);
+  }
+
+  /* Main Content */
+
+  .app-main {
+    width: 100%;
+    min-width: 0;
+    padding-top: 58px;
+  }
+}
+
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media (max-width: 480px) {
+
+  .app-sidebar {
+    width: 270px;
+    min-width: 270px;
+    padding: 19px 14px;
+  }
+
+  .sidebar-brand {
+    padding-bottom: 21px;
+  }
+
+  .sidebar-brand-text h2 {
+    font-size: 19px;
+  }
+
+  .sidebar-link {
+    min-height: 43px;
+    font-size: 13px;
+  }
+
+  .app-main {
+    padding-top: 58px;
+  }
+}
