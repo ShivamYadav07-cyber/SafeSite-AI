@@ -71,7 +71,7 @@ function Login() {
         }
       }
     } catch (err) {
-      setError(
+      setError(+
         err.response?.data?.message ||
         "Login failed. Please check your credentials."
       );
