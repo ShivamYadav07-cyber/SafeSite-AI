@@ -14,30 +14,8 @@ import {
   Printer
 } from "lucide-react";
 
-import {
-  ResponsiveContainer,
-  BarChart,
-  Bar,
-  PieChart,
-  Pie,
-  Cell,
-  CartesianGrid,
-  XAxis,
-  YAxis,
-  Tooltip,
-  Legend
-} from "recharts";
-
 import api from "../../services/api";
 import "./Dashboard.css";
-
-const COLORS = [
-  "#3b82f6",
-  "#10b981",
-  "#f59e0b",
-  "#ef4444",
-  "#8b5cf6"
-];
 
 const RANGE_OPTIONS = [
   { label: "Last 7 Days", value: "7" },
@@ -100,7 +78,6 @@ const Dashboard = () => {
     fetchDashboard(value);
   };
 
-  // Print Dashboard / Save as PDF
   const handleExportPDF = () => {
     window.print();
   };
@@ -163,12 +140,6 @@ const Dashboard = () => {
       ]
     : [];
 
-  const monthlyHazards = stats?.monthlyHazards || [];
-  const hazardStatus = stats?.hazardStatusDistribution || [];
-
-  const inspectionPerformance =
-    stats?.monthlyInspectionPerformance || [];
-
   const formatStatus = (status) => {
     return status
       ? status.charAt(0).toUpperCase() + status.slice(1)
@@ -207,7 +178,7 @@ const Dashboard = () => {
         <div>
           <h1>Dashboard Overview</h1>
           <p>
-            Monitor construction safety performance and analytics.
+            Monitor construction safety performance and activities.
           </p>
         </div>
 
@@ -240,12 +211,13 @@ const Dashboard = () => {
 
       {/* Date Range Filter */}
       <div className="dashboard-filter-panel">
+
         <div className="filter-title">
           <CalendarDays size={21} />
 
           <div>
-            <h3>Analytics Date Range</h3>
-            <p>Select a period to filter dashboard data</p>
+            <h3>Dashboard Date Range</h3>
+            <p>Select a period to filter dashboard statistics</p>
           </div>
         </div>
 
@@ -264,10 +236,10 @@ const Dashboard = () => {
           ))}
         </div>
 
-        {/* Visible in PDF only */}
         <div className="print-range-label">
           Selected Report Period: <strong>{selectedRangeLabel}</strong>
         </div>
+
       </div>
 
       {error && (
@@ -277,6 +249,13 @@ const Dashboard = () => {
       )}
 
       {/* Statistics Cards */}
+      <div className="dashboard-section-heading">
+        <div>
+          <h2>Safety Statistics</h2>
+          <p>Overview for {selectedRangeLabel}</p>
+        </div>
+      </div>
+
       <div className="dashboard-stats-grid">
         {cards.map((card, index) => {
           const Icon = card.icon;
@@ -296,161 +275,14 @@ const Dashboard = () => {
         })}
       </div>
 
-      {/* Analytics Heading */}
+      {/* Recent Activities */}
       <div className="dashboard-section-heading">
         <div>
-          <h2>Safety Analytics</h2>
-          <p>
-            Data for {selectedRangeLabel}
-          </p>
+          <h2>Recent Activities</h2>
+          <p>Latest hazards and site inspections</p>
         </div>
       </div>
 
-      {/* Analytics Charts */}
-      <div className="dashboard-charts-grid">
-
-        {/* Monthly Hazard Chart */}
-        <section className="dashboard-panel chart-panel">
-          <div className="panel-heading">
-            <div>
-              <h2>Monthly Hazard Analytics</h2>
-              <p>Hazards reported during the selected period</p>
-            </div>
-
-            <Activity size={21} />
-          </div>
-
-          {monthlyHazards.length > 0 ? (
-            <ResponsiveContainer width="100%" height={290}>
-              <BarChart data={monthlyHazards}>
-                <CartesianGrid
-                  strokeDasharray="3 3"
-                  vertical={false}
-                />
-
-                <XAxis dataKey="month" />
-                <YAxis allowDecimals={false} />
-                <Tooltip />
-
-                <Bar
-                  dataKey="total"
-                  name="Hazards"
-                  fill="#f59e0b"
-                  radius={[6, 6, 0, 0]}
-                  maxBarSize={45}
-                />
-              </BarChart>
-            </ResponsiveContainer>
-          ) : (
-            <p className="chart-empty">
-              No monthly hazard data available.
-            </p>
-          )}
-        </section>
-
-        {/* Hazard Status Chart */}
-        <section className="dashboard-panel chart-panel">
-          <div className="panel-heading">
-            <div>
-              <h2>Hazard Status Distribution</h2>
-              <p>Hazard status breakdown</p>
-            </div>
-
-            <AlertTriangle size={21} />
-          </div>
-
-          {hazardStatus.length > 0 ? (
-            <ResponsiveContainer width="100%" height={290}>
-              <PieChart>
-                <Pie
-                  data={hazardStatus}
-                  dataKey="count"
-                  nameKey="status"
-                  cx="50%"
-                  cy="45%"
-                  outerRadius={95}
-                  innerRadius={48}
-                  paddingAngle={3}
-                  label={({ name, percent }) =>
-                    `${formatStatus(name)} ${(
-                      percent * 100
-                    ).toFixed(0)}%`
-                  }
-                >
-                  {hazardStatus.map((item, index) => (
-                    <Cell
-                      key={`${item.status}-${index}`}
-                      fill={COLORS[index % COLORS.length]}
-                    />
-                  ))}
-                </Pie>
-
-                <Tooltip
-                  formatter={(value, name) => [
-                    value,
-                    formatStatus(name)
-                  ]}
-                />
-
-                <Legend />
-              </PieChart>
-            </ResponsiveContainer>
-          ) : (
-            <p className="chart-empty">
-              No hazard status data available.
-            </p>
-          )}
-        </section>
-
-        {/* Inspection Performance */}
-        <section className="dashboard-panel chart-panel inspection-chart-panel">
-          <div className="panel-heading">
-            <div>
-              <h2>Inspection Performance</h2>
-              <p>Passed and failed inspections by month</p>
-            </div>
-
-            <ClipboardCheck size={21} />
-          </div>
-
-          {inspectionPerformance.length > 0 ? (
-            <ResponsiveContainer width="100%" height={290}>
-              <BarChart data={inspectionPerformance}>
-                <CartesianGrid
-                  strokeDasharray="3 3"
-                  vertical={false}
-                />
-
-                <XAxis dataKey="month" />
-                <YAxis allowDecimals={false} />
-                <Tooltip />
-                <Legend />
-
-                <Bar
-                  dataKey="passed"
-                  name="Passed"
-                  fill="#10b981"
-                  radius={[5, 5, 0, 0]}
-                />
-
-                <Bar
-                  dataKey="failed"
-                  name="Failed"
-                  fill="#ef4444"
-                  radius={[5, 5, 0, 0]}
-                />
-              </BarChart>
-            </ResponsiveContainer>
-          ) : (
-            <p className="chart-empty">
-              No inspection data available.
-            </p>
-          )}
-        </section>
-
-      </div>
-
-      {/* Recent Activities */}
       <div className="dashboard-section-grid">
 
         {/* Recent Hazards */}
