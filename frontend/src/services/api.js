@@ -2,7 +2,7 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "https://safe-site-ai-eight.vercel.app/"
+  baseURL: "https://safe-site-ai-eta.vercel.app/"
 });
 
 api.interceptors.request.use(
