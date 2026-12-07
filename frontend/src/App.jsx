@@ -3,7 +3,6 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import Login from "./components/Auth/Login";
 import Register from "./components/Auth/Register";
-import { Analytics } from "@vercel/analytics/react"
 import Dashboard from "./components/Dashboard/Dashboard";
 import Sites from "./components/Sites/Sites";
 import Workers from "./components/Workers/Workers";
@@ -128,7 +127,6 @@ function App() {
           path="*"
           element={<Navigate to="/dashboard" replace />}
         />
-      <Analytics/>
       </Routes>
     </BrowserRouter>
   );
